@@ -1,0 +1,71 @@
+<mvc:View controllerName="zemphsizedlink.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Table id="idProductsTable"
+		inset="false"
+		items="{
+			path: 'productModel>/ProductCollection',
+			sorter: {
+				path: 'Name'
+			}
+		}">
+		<headerToolbar>
+			<Toolbar id="_IDGenToolbar">
+				<Title id="_IDGenTitle" text="Products" level="H2"/>
+			</Toolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="_IDGenColumn1"
+				width="12em">
+				<Text id="_IDGenText" text="Product" />
+			</Column>
+			<Column id="_IDGenColumn2"
+				minScreenWidth="Tablet"
+				demandPopin="true">
+				<Text id="_IDGenText1" text="Supplier" />
+			</Column>
+			<Column id="_IDGenColumn3"
+				minScreenWidth="Tablet"
+				demandPopin="true"
+				hAlign="End">
+				<Text id="_IDGenText2" text="Dimensions" />
+			</Column>
+			<Column id="_IDGenColumn4"
+				minScreenWidth="Tablet"
+				demandPopin="true"
+				hAlign="End">
+				<Text id="_IDGenText3" text="Weight" />
+			</Column>
+			<Column id="_IDGenColumn5"
+				hAlign="End"> <!-- not using "Begin" because the content is left-to-right text -->
+				<Text id="_IDGenText4" text="Price" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem id="_IDGenColumnListItem">
+				<cells>
+					<Link id="_IDGenLink"
+						text="{productModel>ProductId}"
+						emphasized="true"
+						href="{productModel>ProductPicUrl}" />
+					<Text id="_IDGenText5"
+						text="{productModel>SupplierName}" />
+					<Text id="_IDGenText6"
+						text="{productModel>Width} x {productModel>Depth} x {productModel>Height} {productModel>DimUnit}" />
+					<ObjectNumber id="_IDGenObjectNumber"
+						number="{productModel>WeightMeasure}"
+						unit="{productModel>WeightUnit}"/>
+					<ObjectNumber id="_IDGenObjectNumber1"
+						number="{
+							parts:[{path:'productModel>/Price'},{path:'productModel>/CurrencyCode'}],
+							type: 'sap.ui.model.type.Currency',
+							formatOptions: {showMeasure: false}
+						}"
+						unit="{productModel>CurrencyCode}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+    </Page>
+</mvc:View>
